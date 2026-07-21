@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IT Budget Management - Dark Executive</title>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box} body{margin:0;font-family:'Prompt',sans-serif;background:#060b09;color:#fff}
+.page{min-height:100vh;display:grid;grid-template-columns:1.45fr 1fr;background:
+radial-gradient(circle at 35% 30%,rgba(34,197,94,.16),transparent 28%),
+linear-gradient(135deg,#050807,#0b1711 58%,#07100b)}
+.hero{padding:42px 48px;position:relative;overflow:hidden;display:flex;flex-direction:column}
+.hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:36px 36px;mask-image:linear-gradient(to bottom,transparent,#000 18%,#000 85%,transparent)}
+.brand,.hero-content,.metrics{position:relative;z-index:2}
+.brand{display:flex;align-items:center;gap:14px}
+.logo{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(145deg,#1d5f36,#0c2216);border:1px solid rgba(106,255,160,.35);box-shadow:0 0 28px rgba(34,197,94,.18);font-size:26px}
+.brand h1{font-size:1.4rem;margin:0} .brand p{margin:3px 0 0;color:#6ee7a0;font-size:.82rem}
+.hero-content{margin:auto 0;padding:48px 0 30px;display:grid;grid-template-columns:1fr .9fr;gap:36px;align-items:center}
+.kicker{display:inline-flex;padding:8px 13px;border-radius:999px;background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.18);color:#70ef9c;font-size:.74rem}
+.copy h2{font-size:clamp(2rem,3.4vw,4rem);line-height:1.22;margin:22px 0 16px} .copy h2 span{color:#48dd7d;display:block}
+.copy>p{color:#a8bbb0;line-height:1.85;max-width:620px}
+.features{display:grid;gap:14px;margin-top:26px} .feature{display:flex;gap:12px;align-items:center}
+.ico{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.15);color:#6df19a}
+.feature b{font-size:.92rem} .feature small{display:block;color:#789084;margin-top:2px}
+.dashboard{position:relative;background:linear-gradient(180deg,rgba(13,28,20,.94),rgba(7,16,11,.92));border:1px solid rgba(97,255,151,.22);border-radius:24px;padding:20px;box-shadow:0 30px 70px rgba(0,0,0,.34),0 0 55px rgba(34,197,94,.08);transform:perspective(900px) rotateY(-7deg)}
+.dash-head{display:flex;justify-content:space-between;align-items:start} .dash-head small{color:#86a492} .amount{font-size:2.2rem;font-weight:700;margin-top:6px}
+.donut{width:132px;height:132px;border-radius:50%;background:conic-gradient(#4ade80 0 64%,#1f8f50 64% 87%,#17482c 87%);position:relative}
+.donut:after{content:"";position:absolute;inset:29px;border-radius:50%;background:#0a1710}
+.chart{height:150px;margin-top:24px;border-radius:16px;background:linear-gradient(to top,rgba(34,197,94,.1),transparent),repeating-linear-gradient(to right,rgba(255,255,255,.04) 0 1px,transparent 1px 46px),repeating-linear-gradient(to top,rgba(255,255,255,.04) 0 1px,transparent 1px 38px);position:relative;overflow:hidden}
+.chart svg{position:absolute;inset:18px;width:calc(100% - 36px);height:calc(100% - 36px)}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:14px} .metric{padding:18px;border-radius:16px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.07)}
+.metric strong{display:block;font-size:1.9rem;color:#52e889} .metric span{color:#7f9789;font-size:.76rem}
+.login-side{padding:34px;display:grid;place-items:center;background:linear-gradient(180deg,rgba(6,13,9,.72),rgba(5,9,7,.96))}
+.card{width:min(520px,100%);padding:42px;border-radius:26px;border:1px solid rgba(255,255,255,.12);background:rgba(11,20,15,.86);box-shadow:0 30px 80px rgba(0,0,0,.42);backdrop-filter:blur(18px)}
+.secure{display:inline-flex;gap:8px;align-items:center;padding:8px 13px;border-radius:999px;background:rgba(34,197,94,.07);border:1px solid rgba(34,197,94,.2);color:#62e891;font-size:.78rem}
+.card h2{font-size:2.15rem;margin:24px 0 8px} .card h2 span{color:#56e487} .sub{margin:0 0 30px;color:#7f9288}
+label{display:block;margin:16px 0 8px;font-size:.88rem} .input{position:relative}
+input{width:100%;height:58px;border-radius:14px;border:1px solid rgba(255,255,255,.12);background:#101c16;color:#fff;padding:0 50px 0 46px;outline:none}
+input:focus{border-color:#36d874;box-shadow:0 0 0 4px rgba(54,216,116,.1)} input.invalid{border-color:#ff6b6b}
+.left-icon,.eye{position:absolute;top:50%;transform:translateY(-50%)} .left-icon{left:16px;color:#70ee9d} .eye{right:12px;border:0;background:none;color:#8da095;font-size:20px;cursor:pointer}
+.row{display:flex;justify-content:space-between;gap:20px;align-items:center;margin:18px 0 24px;font-size:.82rem} .row a{color:#5ee98e;text-decoration:none}
+button.submit{width:100%;height:58px;border:0;border-radius:14px;background:linear-gradient(90deg,#39d75e,#20b877);color:#fff;font-weight:600;font-size:1rem;cursor:pointer;box-shadow:0 14px 32px rgba(37,211,102,.2)}
+.note{margin-top:24px;padding:15px;border-radius:14px;background:rgba(34,197,94,.05);border:1px solid rgba(34,197,94,.12);color:#81948a;font-size:.76rem;line-height:1.6}
+footer{text-align:center;margin-top:28px;color:#72847b;font-size:.75rem} footer b{color:#57e589}
+.form-message{min-height:20px;margin-top:12px;text-align:center;font-size:.78rem} .success{color:#67ed98} .error{color:#ff8585}
+@media(max-width:1050px){.page{grid-template-columns:1fr}.hero-content{grid-template-columns:1fr}.dashboard{transform:none}}
+@media(max-width:680px){.hero,.login-side{padding:24px 18px}.metrics{grid-template-columns:repeat(2,1fr)}.card{padding:28px 20px}}
+</style>
+</head>
+<body>
+<div class="page">
+<section class="hero">
+  <div class="brand"><div class="logo">◇</div><div><h1>IT Budget Management</h1><p>ระบบบริหารจัดการงบประมาณไอที</p></div></div>
+  <div class="hero-content">
+    <div class="copy">
+      <span class="kicker">SMART BUDGET · SMARTER FUTURE</span>
+      <h2>วางแผน อนุมัติ และติดตาม <span>งบประมาณไอที ได้ในที่เดียว</span></h2>
+      <p>ครบวงจรตั้งแต่การจัดทำงบประมาณ การอนุมัติหลายระดับ ไปจนถึงรายงานเชิงวิเคราะห์แบบเรียลไทม์</p>
+      <div class="features">
+        <div class="feature"><span class="ico">✓</span><div><b>วางแผนหลายระดับ</b><small>รองรับแผนก โครงการ และศูนย์ต้นทุน</small></div></div>
+        <div class="feature"><span class="ico">↗</span><div><b>ติดตามแบบเรียลไทม์</b><small>เห็นงบประมาณและการเบิกจ่ายทันที</small></div></div>
+        <div class="feature"><span class="ico">🛡</span><div><b>ปลอดภัยตามมาตรฐาน</b><small>RBAC · CSRF · Audit Log</small></div></div>
+      </div>
+    </div>
+    <div class="dashboard">
+      <div class="dash-head"><div><small>BUDGET OVERVIEW</small><div class="amount">125.8M</div><small style="color:#55e98a">↑ 12.6% vs last month</small></div><div class="donut"></div></div>
+      <div class="chart">
+        <svg viewBox="0 0 400 140" preserveAspectRatio="none"><polyline fill="none" stroke="#45e584" stroke-width="4" points="0,120 55,100 110,52 160,85 220,45 280,68 340,28 400,8"/></svg>
+      </div>
+    </div>
+  </div>
+  <div class="metrics"><div class="metric"><strong>10</strong><span>หมวดงบประมาณ</span></div><div class="metric"><strong>7</strong><span>แผนกในองค์กร</span></div><div class="metric"><strong>4</strong><span>ระดับการอนุมัติ</span></div><div class="metric"><strong>128</strong><span>โครงการปีนี้</span></div></div>
+</section>
+<section class="login-side">
+  <div class="card">
+    <span class="secure">🛡 เข้าสู่ระบบอย่างปลอดภัย</span>
+    <h2>ยินดีต้อนรับ<span>กลับมา</span></h2><p class="sub">กรอกข้อมูลบัญชีผู้ใช้เพื่อเข้าใช้งานระบบ</p>
+    <form class="login-form">
+      <label>ชื่อผู้ใช้ / อีเมล</label><div class="input"><span class="left-icon">◎</span><input type="email" placeholder="admin@bugpairoj.co.th"></div>
+      <label>รหัสผ่าน</label><div class="input"><span class="left-icon">▣</span><input id="pass1" data-password type="password" placeholder="กรอกรหัสผ่าน"><button class="eye" type="button" data-toggle-password="pass1">◉</button></div>
+      <div class="row"><label style="margin:0"><input type="checkbox" style="width:auto;height:auto;accent-color:#35d774"> จดจำการเข้าสู่ระบบ</label><a href="#">ลืมรหัสผ่าน?</a></div>
+      <button class="submit" type="submit">เข้าสู่ระบบ</button><div class="form-message"></div>
+    </form>
+    <div class="note">ระบบมีการเข้ารหัสข้อมูล กำหนดสิทธิ์ตามบทบาท และบันทึกทุกการใช้งานใน Audit Log</div>
+    <footer>พัฒนาโดย <b>AI Pairoj - BUGpairoj</b></footer>
+  </div>
+</section>
+</div>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('[data-toggle-password]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const input = document.getElementById(btn.dataset.togglePassword);
+      const visible = input.type === 'text';
+      input.type = visible ? 'password' : 'text';
+      btn.textContent = visible ? '◉' : '◌';
+      btn.setAttribute('aria-label', visible ? 'แสดงรหัสผ่าน' : 'ซ่อนรหัสผ่าน');
+    });
+  });
+
+  document.querySelectorAll('.login-form').forEach(form => {
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const email = form.querySelector('input[type="email"]');
+      const password = form.querySelector('input[type="password"], input[data-password]');
+      const message = form.querySelector('.form-message');
+      let ok = true;
+
+      [email, password].forEach(el => el && el.classList.remove('invalid'));
+      if (!email.value.trim()) { email.classList.add('invalid'); ok = false; }
+      if (!password.value || password.value.length < 6) { password.classList.add('invalid'); ok = false; }
+
+      message.textContent = ok
+        ? 'ตรวจสอบข้อมูลสำเร็จ พร้อมเชื่อมต่อ Backend Login API'
+        : 'กรุณากรอกอีเมลและรหัสผ่านอย่างน้อย 6 ตัวอักษร';
+      message.className = 'form-message ' + (ok ? 'success' : 'error');
+    });
+  });
+});
+</script>
+
+</body></html>
